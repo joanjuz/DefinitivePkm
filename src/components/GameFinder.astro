@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import { games, defaultGame, untested, type Combat } from '../data/games';
+import { randomizerFeatures, channelFor } from '../data/features';
+import { platformLabel, type Platform } from '../data/types';
+import { sitePath } from '../data/products';
+// La selección funciona con CSS (:has). El script solo la conserva en la URL.
+const rules = games.map(game => `.finder:has(#juego-${game.id}:checked) [data-game="${game.id}"]{display:grid}`).join('');
+const combat: Record<Combat, string> = { probada: 'Pestaña Combate probada contra salvajes', pruebas: 'Pestaña Combate en pruebas', 'sin-probar': 'Pestaña Combate sin probar', no: 'Sin pestaña Combate' };
+const platforms = Object.keys(platformLabel) as Platform[];
+---
+<form class="finder" id="buscador" aria-labelledby="finder-title">
+  <style is:inline set:html={rules}></style>
+  <h2 id="finder-title">¿A qué juegas?</h2>
+  <div class="finder-games">
+    {platforms.map(platform => <fieldset>
+      <legend>{platformLabel[platform]}</legend>
+      <div class="chips">{games.filter(game => game.platform === platform).map(game => <label class="chip"><input type="radio" name="juego" value={game.id} id={`juego-${game.id}`} checked={game.id === defaultGame} /><span>{game.name}</span></label>)}</div>
+    </fieldset>)}
+  </div>
+  <div class="finder-results">
+    {games.map(game => {
+      const list = randomizerFeatures.filter(feature => feature.games.includes(game.id));
+      const stable = list.filter(feature => channelFor(feature, game.id) === 'estable');
+      const preview = list.filter(feature => channelFor(feature, game.id) === 'preview');
+      return <section class="finder-result" data-game={game.id} aria-label={`Compatibilidad de ${game.name}`}>
+        <p class="finder-name">{game.name}</p>
+        <div class:list={['finder-tool', 'product-randomizer', { off: !game.randomizer }]}>
+          <h3>Definitive Randomizer</h3>
+          {game.randomizer ? <>
+            <p class="finder-state">{game.randomizer.support === 'beta' ? 'Modo romhack, en beta' : game.randomizer.revision ?? 'Compatible'}</p>
+            <dl class="finder-counts">
+              <div><dd>{stable.length}</dd><dt>{stable.length === 1 ? 'grupo de funciones' : 'grupos de funciones'} en la estable</dt></div>
+              {preview.length > 0 && <div><dd>{preview.length}</dd><dt>más en la preview</dt></div>}
+            </dl>
+            <p>{game.randomizer.played}</p>
+            <a class="text-link" href={`${sitePath('definitive-randomizer/')}?juego=${game.id}#funciones`}>Ver sus funciones <Icon name="arrow" /></a>
+          </> : <><p class="finder-state">No compatible</p><p>{game.randomizerNote}</p></>}
+        </div>
+        <div class:list={['finder-tool', 'product-tracker', { off: !game.tracker }]}>
+          <h3>Pokémon Tracker</h3>
+          {game.tracker ? <>
+            <p class="finder-state">Con {game.tracker.emulator}{game.tracker.version && `, juego ${game.tracker.version}`}</p>
+            <ul class="finder-facts">
+              <li data-yes={game.tracker.tested ? '' : undefined}>{game.tracker.tested ? 'Probado con el juego abierto' : 'Sin probar con el juego abierto'}</li>
+              <li data-yes={game.tracker.battleHp ? '' : undefined}>{game.tracker.battleHp ? 'Lee los PS durante el combate' : 'No lee los PS durante el combate'}</li>
+              <li data-yes={game.tracker.combat === 'probada' ? '' : undefined}>{combat[game.tracker.combat]}</li>
+            </ul>
+            <p>{game.tracker.note.replace(untested, '').trim() || 'La aplicación avisa al conectar.'}</p>
+            <a class="text-link" href={sitePath('pokemon-tracker-progressive/#juegos')}>Ver los juegos compatibles <Icon name="arrow" /></a>
+          </> : <><p class="finder-state">No compatible</p><p>{game.trackerNote}</p></>}
+        </div>
+      </section>;
+    })}
+  </div>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#buscador');
+  if (form) {
+    const wanted = new URLSearchParams(location.search).get('juego');
+    const input = wanted ? form.querySelector<HTMLInputElement>(`input[value="${CSS.escape(wanted)}"]`) : null;
+    if (input) input.checked = true;
+    let pointer = false;
+    form.addEventListener('pointerdown', () => { pointer = true; });
+    form.addEventListener('keydown', () => { pointer = false; });
+    form.addEventListener('change', event => {
+      const url = new URL(location.href);
+      url.searchParams.set('juego', (event.target as HTMLInputElement).value);
+      history.replaceState(null, '', url);
+      // En el móvil el resultado queda debajo de la lista: al tocar un juego, se acerca.
+      const results = form.querySelector<HTMLElement>('.finder-results')!;
+      if (pointer && results.getBoundingClientRect().top > innerHeight * .7) results.scrollIntoView();
+    });
+    form.addEventListener('submit', event => event.preventDefault());
+  }
+</script>

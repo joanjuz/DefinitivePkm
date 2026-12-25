@@ -1,0 +1,54 @@
+---
+/** Pestañas accesibles. Sin JavaScript, todos los paneles quedan visibles uno tras otro. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { label: string; items: { id: string; tab: string; thumb?: ImageMetadata }[]; class?: string; }
+const { label, items, class: className } = Astro.props;
+---
+<div class:list={['tabs', className]} data-tabs>
+  <div class="tab-list" role="tablist" aria-label={label} hidden>
+    {items.map((item, index) => <button type="button" role="tab" id={`tab-${item.id}`} aria-controls={item.id} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}>{item.thumb && <Image src={item.thumb} alt="" width={320} format="webp" quality={80} loading="lazy" />}<span>{item.tab}</span></button>)}
+  </div>
+  <div class="tab-panels"><slot /></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(root => {
+    const list = root.querySelector<HTMLElement>('[role=tablist]')!;
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')!)!);
+    const wide = matchMedia('(min-width: 901px)');
+    const orient = () => { if (root.classList.contains('tabs-index')) list.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal'); };
+    orient();
+    wide.addEventListener('change', orient);
+    list.hidden = false;
+    panels.forEach((panel, i) => { panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tabs[i].id); });
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      // Solo se desplaza la fila de pestañas, nunca la página.
+      const tab = tabs[index];
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tab.offsetLeft - list.offsetLeft - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (focus) tab.focus({ preventScroll: true });
+    };
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+    list.addEventListener('keydown', event => {
+      const now = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const next = ({ ArrowRight: now + 1, ArrowDown: now + 1, ArrowLeft: now - 1, ArrowUp: now - 1, Home: 0, End: tabs.length - 1 } as Record<string, number>)[event.key];
+      if (now < 0 || next === undefined) return;
+      event.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+    const fromHash = () => {
+      const index = panels.findIndex(panel => `#${panel.id}` === location.hash);
+      if (index < 0) return;
+      select(index);
+      root.scrollIntoView();
+    };
+    select(0);
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  });
+</script>

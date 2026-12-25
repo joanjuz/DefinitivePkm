@@ -6,7 +6,7 @@ const analyticsEnabled = Boolean(token && /^[a-f\d]{32}$/i.test(token));
 ---
 <Layout title="Privacidad | PokeJuz" description="Información sobre las estadísticas públicas de descargas y las estadísticas privadas de visitas en PokeJuz.">
   <article class="prose wrap">
-    <a class="back-link" href={sitePath()}>← Inicio</a>
+    <a class="text-link" href={sitePath()}>Volver al inicio</a>
     <h1>Privacidad</h1>
     <h2>Visitas a esta web</h2>
     {analyticsEnabled ? <><p>Esta web utiliza Cloudflare Web Analytics para consultar estadísticas agregadas de visitas y rendimiento. Solo el administrador puede acceder al panel; las visitas no se publican en esta web.</p><p>Cloudflare indica que este servicio no utiliza cookies para identificar visitantes. Puedes consultar su <a href="https://developers.cloudflare.com/web-analytics/about/">documentación de Web Analytics</a>.</p></> : <p>Esta versión no carga un servicio de analítica de visitas. No incluye contadores públicos de visitas, formularios ni cuentas de usuario.</p>}

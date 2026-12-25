@@ -2,13 +2,15 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-interface Props { image: ImageMetadata; alt: string; caption: string; label: string; eager?: boolean; sizes?: string; }
-const { image, alt, caption, label, eager = false, sizes = '(max-width: 760px) 90vw, 54vw' } = Astro.props;
+/** Con `mat`, la captura se presenta sobre el color del producto y usa su encuadre ampliado. */
+interface Props { image: ImageMetadata; detail?: ImageMetadata; alt: string; caption: string; mat?: boolean; eager?: boolean; sizes?: string; reveal?: boolean; }
+const { image, detail, alt, caption, mat = false, eager = false, sizes = '(max-width: 900px) 92vw, 60vw', reveal = false } = Astro.props;
+const shown = mat && detail ? detail : image;
 ---
-<figure class="product-image">
-  <a class="screenshot-link" href={image.src} data-screenshot data-caption={caption} aria-label={label}>
-    <Image src={image} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} format="webp" quality={85} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
-    <span class="expand-label"><Icon name="expand" /> Ampliar</span>
+<figure class:list={['shot', { mat }]} data-reveal={reveal ? '' : undefined}>
+  <a class="shot-link" href={image.src} data-screenshot data-caption={caption} aria-label={`Ver la captura completa: ${caption}`}>
+    <Image src={shown} alt={alt} style={`--natural:${shown.width}px`} widths={[480, 800, 1200, shown.width].filter(width => width <= shown.width)} sizes={sizes} format="webp" quality={88} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+    <span class="shot-expand"><Icon name="expand" /> Ver completa</span>
   </a>
   <figcaption>{caption}</figcaption>
 </figure>

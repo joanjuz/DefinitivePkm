@@ -1,0 +1,69 @@
+@view-transition { navigation: auto; }
+:root {
+  color-scheme: dark;
+  --bg: #15171a; --surface: #1c1f24; --raised: #262a31; --footer: #111316;
+  --ink: #eef0f3; --muted: #b5bbc5;
+  --blue: #8ab4e8; --red: #d98b92; --green: #b2c6a8;
+  --blue-stage: #5f8dc9; --red-stage: #b85d67; --green-stage: #7f9f76;
+  --accent: var(--blue); --accent-ink: #14202e; --stage: var(--blue-stage);
+  --radius: 8px;
+  /* Altura que ocupa lo que queda fijo arriba: cabecera y, en las fichas, su índice. */
+  --header: 4rem; --sticky: var(--header);
+  --gap-section: clamp(3rem, 5vw, 5rem);
+  --margin: clamp(1.25rem, 4vw, 3rem);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1);
+  --t-press: 140ms; --t-hover: 180ms; --t-ui: 240ms; --t-reveal: 800ms;
+  font-family: 'Manrope Variable', Manrope, system-ui, sans-serif;
+  font-synthesis: none; line-height: 1.6;
+  background: var(--bg); color: var(--ink);
+  interpolate-size: allow-keywords;
+}
+.product-randomizer { --accent: var(--blue); --accent-ink: #14202e; --stage: var(--blue-stage); }
+.product-tracker { --accent: var(--red); --accent-ink: #2b191c; --stage: var(--red-stage); }
+.product-pokechu { --accent: var(--green); --accent-ink: #1d2a22; --stage: var(--green-stage); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; }
+h1, h2, h3, p, figure, dl, dd, fieldset, ul, ol { margin: 0; }
+ul, ol, fieldset { padding: 0; border: 0; min-width: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 750; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.08; letter-spacing: -.04em; }
+h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.15; letter-spacing: -.03em; }
+h3 { font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.015em; }
+p, li, dd { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+svg { flex-shrink: 0; vertical-align: middle; }
+a { color: inherit; text-underline-offset: .25em; }
+button, input, select { font: inherit; color: inherit; }
+button, summary, label { cursor: pointer; }
+a, button, summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--blue); color: #14202e; }
+:root:has(.section-nav) { --sticky: calc(var(--header) + 48px); }
+html { scroll-padding-top: calc(var(--sticky) + 1.25rem); }
+main:focus { outline: none; }
+.wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right)); }
+.lead { color: var(--muted); font-size: 1.0625rem; max-width: 60ch; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; top: 1rem; left: 1rem; padding: .75rem 1rem; background: var(--ink); color: var(--bg); z-index: 20; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+/* Titular: cada línea sube desde su propia máscara. */
+.line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.line > span { display: block; animation: line-up var(--t-reveal) var(--ease-out) backwards; }
+.line + .line > span { animation-delay: 90ms; }
+@keyframes line-up { from { transform: translateY(115%); } }
+/* El script marca con .waiting solo los bloques que aún no se ven; sin él, todo está visible. */
+[data-reveal] { transition: opacity var(--t-reveal) var(--ease-out), transform var(--t-reveal) var(--ease-out); }
+:is(li, article, figure, .download-total)[data-reveal]:nth-child(3n + 2) { transition-delay: 70ms; }
+:is(li, article, figure)[data-reveal]:nth-child(3n) { transition-delay: 140ms; }
+[data-reveal].waiting { opacity: 0; transform: translateY(28px); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  [data-reveal].waiting { opacity: 1; transform: none; }
+}

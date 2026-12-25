@@ -1,15 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import { primaryRelease, type Product } from '../data/products';
-interface Props { product: Product; showDetails?: boolean; }
-const { product, showDetails = false } = Astro.props;
+interface Props { product: Product; short?: boolean; }
+const { product, short = false } = Astro.props;
 const release = primaryRelease(product);
+const label = short ? product.name.replace(' Progressive', '') : 'versión estable';
 ---
-<div class="download-links">
-  <a class="button product-button" href={release?.url ?? product.release.releasesUrl}>
-    <Icon name={release ? 'download' : 'external'} />{release ? (product.id === 'randomizer' ? 'Descargar versión estable' : 'Descargar') : 'Consultar publicaciones en GitHub'}
-    <span class="sr-only"> {product.name}{release ? ` ${release.version}` : ''} en GitHub</span>
-  </a>
-  {showDetails && <a class="text-link" href={`#funciones-${product.id}`}>Ver funciones <Icon name="arrow" /></a>}
-</div>
-<p class="release-line">{release ? <><span>{release.version}</span> · Estable gratuita{product.id === 'randomizer' && ' · Recomendada'}</> : 'Versión estable pendiente de verificar'} · Windows x64</p>
+<a class={`button product-${product.id}`} href={release?.url ?? product.release.releasesUrl}>
+  <Icon name={release ? 'download' : 'external'} />
+  {release ? <span>Descargar {label} {release.version.slice(1)}</span> : <span>Ver {product.name} en GitHub</span>}
+</a>

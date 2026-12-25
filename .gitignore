@@ -19,3 +19,6 @@ skills-lock.json
 # Planificacion interna: nunca en este repositorio publico
 /docs/Catalogo/
 /docs/ai/
+
+# Resultados de la skill de diseno
+.taste-skill/

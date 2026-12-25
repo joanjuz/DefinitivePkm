@@ -1,0 +1,58 @@
+---
+---
+<script>
+  // Filtra elementos [data-item] por los campos del formulario. Sin JavaScript, el formulario queda oculto y se ve todo.
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach(root => {
+    const form = root.querySelector<HTMLFormElement>('form')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const status = root.querySelector<HTMLElement>('[data-count]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    const params = new URLSearchParams(location.search);
+    const fields = [...form.elements].filter((el): el is HTMLSelectElement | HTMLInputElement => (el instanceof HTMLSelectElement || el instanceof HTMLInputElement) && Boolean(el.name));
+    fields.forEach(field => {
+      const value = params.get(field.name);
+      if (value && field instanceof HTMLSelectElement && [...field.options].some(option => option.value === value)) field.value = value;
+      if (value && field instanceof HTMLInputElement && field.type === 'radio') field.checked = field.value === value || (field.checked && !form.querySelector(`input[name="${field.name}"][value="${CSS.escape(value)}"]`));
+    });
+    const apply = () => {
+      const data = [...new FormData(form)].filter(([, value]) => value) as [string, string][];
+      let shown = 0;
+      for (const item of items) {
+        // data-variants: combinaciones «juego=x canal=y» cuando un campo depende de otro.
+        const variants = item.dataset.variants ? item.dataset.variants.split('|').map(text => new URLSearchParams(text)) : null;
+        const visible = variants
+          ? variants.some(variant => data.every(([name, value]) => variant.get(name) === value))
+          : data.every(([name, value]) => (item.dataset[name] ?? '').split(' ').includes(value));
+        item.hidden = !visible;
+        if (visible) shown++;
+      }
+      root.querySelectorAll<HTMLElement>('[data-group]').forEach(group => { group.hidden = !group.querySelector('[data-item]:not([hidden])'); });
+      if (status) status.textContent = `${shown} de ${items.length}`;
+      if (empty) empty.hidden = shown > 0;
+    };
+    form.hidden = false;
+    form.addEventListener('change', () => {
+      apply();
+      const url = new URL(location.href);
+      for (const [name, value] of new FormData(form)) value ? url.searchParams.set(name, String(value)) : url.searchParams.delete(name);
+      history.replaceState(null, '', url);
+    });
+    form.addEventListener('reset', () => setTimeout(() => {
+      apply();
+      const url = new URL(location.href);
+      fields.forEach(field => url.searchParams.delete(field.name));
+      history.replaceState(null, '', url);
+    }));
+    form.addEventListener('submit', event => event.preventDefault());
+    const reveal = () => {
+      const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (!(target instanceof HTMLDetailsElement) || !root.contains(target)) return;
+      if (target.hidden) form.reset();
+      target.open = true;
+      setTimeout(() => target.scrollIntoView(), 30);
+    };
+    apply();
+    reveal();
+    addEventListener('hashchange', reveal);
+  });
+</script>

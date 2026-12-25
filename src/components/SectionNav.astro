@@ -1,0 +1,20 @@
+---
+/** `tutorial` es la dirección de la página del tutorial; las demás entradas son anclas. */
+interface Props { label: string; links: [string, string][]; tutorial?: string }
+const { label, links, tutorial } = Astro.props;
+---
+<nav class="section-nav" aria-label={label}><div class="wrap">{links.map(([id, text]) => <a href={`#${id}`}>{text}</a>)}{tutorial && <a class="to-tutorial" href={tutorial}>Tutorial</a>}</div></nav>
+<script>
+  // Marca la sección que se está leyendo.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.section-nav a[href^="#"]')];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1))!);
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let current = -1;
+    targets.forEach((target, i) => { if (target.getBoundingClientRect().top < innerHeight * .35) current = i; });
+    links.forEach((link, i) => i === current ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+</script>
