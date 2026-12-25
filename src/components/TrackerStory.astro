@@ -1,0 +1,37 @@
+---
+/** Recorrido del Tracker: en pantallas anchas, la captura queda fija y cambia con el texto que se lee. */
+import { Image } from 'astro:assets';
+import ScreenshotImage from './ScreenshotImage.astro';
+import { trackerFeatures } from '../data/features';
+import { trackerFrames, trackerShots } from '../data/screenshots';
+const steps = ['equipo-cajas', 'combate', 'rutas', 'analisis-equipos', 'obs'].map(id => trackerFeatures.find(feature => feature.id === id)!);
+---
+<div class="story" data-story>
+  <div class="story-steps">
+    {steps.map((step, index) => <article class:list={['story-step', { active: index === 0 }]} data-step={index}>
+      <h3>{step.title}</h3>
+      <p>{step.text}</p>
+      <ul class="points">{step.points.map(point => <li>{point}</li>)}</ul>
+      <ScreenshotImage mat {...trackerShots[step.shot]} detail={trackerFrames[step.shot]} sizes="92vw" />
+    </article>)}
+  </div>
+  <div class="story-stage" aria-hidden="true">
+    {steps.map((step, index) => <div class:list={['story-frame', { active: index === 0 }]} data-frame={index}>
+      <Image src={trackerFrames[step.shot]} alt="" widths={[800, 1200, 1800]} sizes="(min-width: 1400px) 800px, 58vw" format="webp" quality={88} loading="lazy" />
+    </div>)}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach(root => {
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    const frames = [...root.querySelectorAll<HTMLElement>('[data-frame]')];
+    root.classList.add('ready');
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const index = steps.indexOf(entry.target as HTMLElement);
+      steps.forEach((step, i) => step.classList.toggle('active', i === index));
+      frames.forEach((frame, i) => { frame.classList.toggle('active', i === index); frame.classList.toggle('past', i < index); });
+    }), { rootMargin: '-48% 0px -48% 0px' });
+    steps.forEach(step => observer.observe(step));
+  });
+</script>

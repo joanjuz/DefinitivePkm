@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import DownloadLinks from '../components/DownloadLinks.astro';
+import ScreenshotImage from '../components/ScreenshotImage.astro';
+import SectionNav from '../components/SectionNav.astro';
+import ProfilePicker from '../components/ProfilePicker.astro';
+import TypeChart from '../components/TypeChart.astro';
+import FilterScript from '../components/FilterScript.astro';
+import { products, kofi, previewVersion, primaryRelease, sitePath } from '../data/products';
+import { randomizerFeatures, channelFor } from '../data/features';
+import { games } from '../data/games';
+import { randomizerShots, extraRandomizerShots } from '../data/screenshots';
+import { channelLabel, evidenceLabel, platformLabel, type Platform } from '../data/types';
+const product = products.randomizer;
+const supported = games.filter(game => game.randomizer);
+const platforms = Object.keys(platformLabel) as Platform[];
+const nameOf = (id: string) => games.find(game => game.id === id)!.name;
+const shot = (tab: string) => randomizerShots.find(item => item.tab === tab)!;
+const docs = 'https://github.com/joanjuz/Definitive-Randomizer/blob/main/';
+const stable = primaryRelease(product)?.version.slice(1) ?? '1.0.0';
+const faq = [
+  ['¿Incluye ROM o las descarga?', 'No. Necesitas tu propia copia del juego. Los perfiles que se comparten tampoco contienen ROM.'],
+  ['¿Modifica mi ROM original?', 'En DS exporta un archivo nuevo y en Espada y Escudo crea un mod. En 3DS trabaja sobre los archivos extraídos, así que usa siempre una copia.'],
+  ['¿Puedo deshacer un cambio?', 'En 3DS, el historial deshace los ocho últimos cambios guardados del proyecto. No modifica las ROM que ya hayas generado ni tus partidas.'],
+  ['¿Por qué puede avisar Windows al abrirlo?', 'El ejecutable no está firmado. Descárgalo de GitHub Releases y compara el SHA-256 con el de SHA256SUMS.txt antes de abrirlo.'],
+  ['¿La preview sustituye a la estable?', 'No. La estable es la opción recomendada para la mayoría. La preview reúne funciones nuevas y varias todavía no se han probado en el juego.'],
+];
+---
+<Layout title="Definitive Randomizer para 3DS, DS y Switch | PokeJuz" description={product.description} current="definitive-randomizer/">
+  <div class="product-randomizer">
+    <section class="product-hero wrap">
+      <div class="product-hero-copy">
+        <h1><span class="line"><span>Definitive</span></span><span class="line"><span>Randomizer</span></span></h1>
+        <p class="lead">{product.description}</p>
+        <div class="actions"><DownloadLinks product={product} /><a class="button quiet" href={sitePath('definitive-randomizer/tutorial/')}>Ver el tutorial</a></div>
+      </div>
+      <ScreenshotImage mat {...shot('Entrenadores')} detail={shot('Entrenadores').wide} eager sizes="(max-width: 900px) 150vw, 80vw" />
+    </section>
+    <SectionNav label="Secciones de Definitive Randomizer" tutorial={sitePath('definitive-randomizer/tutorial/')} links={[['versiones', 'Versiones'], ['perfiles-oficiales', 'Perfiles'], ['inversos', 'Combates inversos'], ['funciones', 'Funciones'], ['compatibilidad', 'Juegos'], ['instalacion', 'Instalación'], ['preguntas', 'Preguntas']]} />
+
+    <section class="section wrap" id="versiones" aria-labelledby="versions-title">
+      <h2 id="versions-title">Estable gratuita o acceso anticipado</h2>
+      <div class="versions" data-reveal>
+        <div class="version">
+          <h3>Estable {stable}</h3>
+          <p>Reúne los editores y randomizadores de 3DS, DS, Espada y Escudo, además de Progressive BST, Global Template y Batch. Es la recomendada para la mayoría.</p>
+          <DownloadLinks product={product} />
+        </div>
+        <div class="version accent" id="novedades-preview">
+          <h3>Preview {previewVersion}</h3>
+          <p>Añade diez perfiles oficiales, combates inversos, potencia progresiva de los movimientos, perfiles desde una ROM y más ajustes para DS.</p>
+          <p>Las novedades de las previews 6 a 10 se han comprobado con archivos, pero aún no se han probado en el juego.</p>
+          <a class="button quiet" href={kofi}>Ver el acceso anticipado en Ko-fi <Icon name="external" /></a>
+          <p>Esta preview no tiene un ZIP público en GitHub Releases. Consulta <a href={`${docs}docs/3ds-progressive/RELEASE_1.1.0_PREVIEW_10.md`}>sus notas de versión</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="perfiles-oficiales" aria-labelledby="profiles-title">
+      <div class="wrap">
+        <div class="band-head" data-reveal><h2 id="profiles-title">Elige entre diez <br />perfiles oficiales</h2><p class="lead">Cada perfil reúne las operaciones de una randomización, de Vanilla Plus a Inverse Chaos. Marca uno para ver en qué juegos está completo y qué le falta en los demás. Requiere la preview.</p></div>
+        <ProfilePicker />
+        <div class="profile-shot" data-reveal><ScreenshotImage mat {...shot('Perfiles oficiales')} sizes="92vw" /></div>
+      </div>
+    </section>
+
+    <section class="section wrap inverse" id="inversos" aria-labelledby="inverse-title">
+      <div class="stack" data-reveal>
+        <h2 id="inverse-title">Tabla de tipos normal e inversa</h2>
+        <p class="lead">Las resistencias y las inmunidades pasan a ser debilidades, y los ataques supereficaces pierden fuerza. Elige un tipo y alterna las dos tablas.</p>
+        <p>La tabla es la de la sexta generación en adelante. En los juegos de DS no existe el tipo Hada y Acero resiste también Fantasma y Siniestro.</p>
+      </div>
+      <TypeChart />
+    </section>
+
+    <section class="section wrap" id="funciones" aria-labelledby="features-title" data-filter>
+      <div class="section-head"><h2 id="features-title">Busca las funciones de tu juego</h2><p class="lead">Cada función indica si está en la estable o en la preview, y hasta dónde se ha probado.</p></div>
+      <form class="filter-form" hidden>
+        <label class="field">Juego<select name="juego"><option value="">Todos los juegos</option>{platforms.map(platform => <optgroup label={platformLabel[platform]}>{supported.filter(game => game.platform === platform).map(game => <option value={game.id}>{game.name}</option>)}</optgroup>)}</select></label>
+        <fieldset><legend>Versión</legend><div class="chips">{[['', 'Todas'], ['estable', 'Estable'], ['preview', 'Preview']].map(([value, text]) => <label class="chip"><input type="radio" name="canal" value={value} checked={!value} /><span>{text}</span></label>)}</div></fieldset>
+        <p class="filter-count" role="status"><span data-count></span> funciones</p>
+      </form>
+      <div class="feature-items">
+        {randomizerFeatures.map(feature => {
+          const other = feature.games.filter(game => channelFor(feature, game) !== feature.channel);
+          return <details class="item" data-reveal id={feature.id} data-item data-variants={feature.games.map(game => `juego=${game}&canal=${channelFor(feature, game)}`).join('|')}>
+            <summary><strong>{feature.title}</strong><p>{feature.summary}</p><span class="plus" aria-hidden="true"></span></summary>
+            <div class="item-body">
+              {feature.details.map(text => <p>{text}</p>)}
+              <dl>
+                <div><dt>Versión</dt><dd>{channelLabel[feature.channel]}{other.length > 0 && `. ${channelLabel[channelFor(feature, other[0])]} en ${other.map(nameOf).join(', ')}`}</dd></div>
+                <div><dt>Juegos</dt><dd>{feature.games.map(nameOf).join(', ')}</dd></div>
+                <div><dt>{evidenceLabel[feature.evidence]}</dt><dd>{feature.proof}</dd></div>
+              </dl>
+              <a class="text-link" href={feature.doc}>Leer la documentación <Icon name="external" /></a>
+            </div>
+          </details>;
+        })}
+      </div>
+      <p data-empty hidden>No hay funciones con esos filtros. En los ROM hacks, prueba con la versión estable.</p>
+    </section>
+
+    <section class="section wrap shot-pair" aria-label="Capturas de los editores" data-reveal>
+      {extraRandomizerShots.map(item => <ScreenshotImage image={item.image} alt={item.alt} caption={item.caption} sizes="(max-width: 640px) 92vw, 46vw" />)}
+    </section>
+
+    <section class="section wrap" id="compatibilidad" aria-labelledby="compatibility-title">
+      <div class="section-head"><h2 id="compatibility-title">Juegos y revisiones que admite</h2><p class="lead">En DS, el programa comprueba el código y la revisión de la ROM. Perla, SoulSilver y Negro 2 no tienen perfil.</p></div>
+      <table>
+        <caption class="sr-only">Juegos admitidos por Definitive Randomizer</caption>
+        <thead><tr><th scope="col">Juego</th><th scope="col">Plataforma</th><th scope="col">Versión admitida</th><th scope="col">Pruebas</th></tr></thead>
+        <tbody>{supported.map(game => <tr><th scope="row">{game.name}</th><td class="cell-platform nowrap">{platformLabel[game.platform]}</td><td data-label="Versión admitida">{game.randomizer!.revision ?? (game.randomizer!.support === 'beta' ? 'Modo romhack, en beta' : 'Extracción descifrada')}</td><td>{game.randomizer!.played}</td></tr>)}</tbody>
+      </table>
+      <div class="links"><a class="text-link" href={`${docs}docs/3ds-progressive/COMPATIBILIDAD_PUBLICA.md`}>Matriz oficial <Icon name="external" /></a><a class="text-link" href={`${docs}docs/3ds-progressive/LIMITACIONES_ESTABLE.md`}>Limitaciones de la estable <Icon name="external" /></a></div>
+    </section>
+
+    <div id="instalacion">
+      <section class="section wrap two-col" aria-labelledby="requirements-title"><h2 id="requirements-title">Qué necesitas</h2><ul class="points">{product.requirements.map(item => <li>{item}</li>)}</ul></section>
+      <section class="section wrap two-col" aria-labelledby="start-title"><h2 id="start-title">Instala y abre tu primer proyecto</h2><div class="stack"><ol class="steps">{product.steps.map(step => <li>{step}</li>)}</ol><a class="text-link" href={sitePath('definitive-randomizer/tutorial/')}>Seguir el tutorial completo <Icon name="arrow" /></a></div></section>
+    </div>
+
+    <section class="section wrap two-col page-end" id="preguntas" aria-labelledby="faq-title">
+      <div class="stack">
+        <h2 id="faq-title">Preguntas y licencia</h2>
+        <p class="lead">El código es GPLv3, también el de las previews. Quien recibe una compilación puede redistribuirla y obtener su código fuente.</p>
+        <a class="text-link" href={`${docs}LICENSE.md`}>Leer la licencia <Icon name="external" /></a>
+        <a class="text-link" href={product.release.repositoryUrl}>Código en GitHub <Icon name="external" /></a>
+        <a class="text-link" href={sitePath('novedades/?producto=randomizer')}>Historial de versiones <Icon name="arrow" /></a>
+      </div>
+      <div class="feature-items">{faq.map(([question, answer]) => <details class="item"><summary><strong>{question}</strong><span class="plus" aria-hidden="true"></span></summary><div class="item-body"><p>{answer}</p></div></details>)}</div>
+    </section>
+  </div>
+  <FilterScript />
+</Layout>

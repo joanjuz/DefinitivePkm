@@ -1,0 +1,33 @@
+---
+import { profiles, familyNames, familyOrder } from '../data/profiles';
+const rules = profiles.map(profile => `.profiles:has(#perfil-${profile.key}:checked) [data-profile="${profile.key}"]{display:block}`).join('');
+---
+<form class="profiles">
+  <style is:inline set:html={rules}></style>
+  <fieldset class="profile-list">
+    <legend class="sr-only">Perfil oficial</legend>
+    {profiles.map((profile, index) => <label class="profile-option"><input type="radio" name="perfil" id={`perfil-${profile.key}`} value={profile.key} checked={index === 2} /><span><strong>{profile.name}</strong><small>{profile.summary}</small></span></label>)}
+  </fieldset>
+  <div class="profile-stage">
+    {profiles.map(profile => {
+      const supported = familyOrder.filter(family => profile.families[family]);
+      const complete = supported.filter(family => !profile.families[family]!.missing.length);
+      const reduced = supported.filter(family => profile.families[family]!.missing.length);
+      const absent = familyOrder.filter(family => !profile.families[family]);
+      const addons = [...new Set(supported.flatMap(family => profile.families[family]!.addons))];
+      // Los juegos con las mismas carencias comparten fila.
+      const groups = new Map<string, string[]>();
+      reduced.forEach(family => { const key = profile.families[family]!.missing.map(item => item[0].toLowerCase() + item.slice(1)).join(', ').replace(/\bmT\b/g, 'MT'); groups.set(key, [...(groups.get(key) ?? []), familyNames[family]]); });
+      return <section class="profile-panel" data-profile={profile.key} aria-label={profile.name}>
+        <h3>{profile.name} <span>{profile.key}</span></h3>
+        <p class="lead">{profile.detail}</p>
+        <dl>
+          {complete.length > 0 && <div><dt>Completo en</dt><dd>{complete.map(family => familyNames[family]).join(', ')}</dd></div>}
+          {[...groups].map(([missing, names]) => <div><dt>Reducido en {names.join(', ')}</dt><dd>Falta: {missing}</dd></div>)}
+          {absent.length > 0 && <div><dt>No disponible en</dt><dd>{absent.map(family => familyNames[family]).join(', ')}</dd></div>}
+          {addons.length > 0 && <div><dt>Complementos, según el juego</dt><dd>{addons.join(', ')}</dd></div>}
+        </dl>
+      </section>;
+    })}
+  </div>
+</form>

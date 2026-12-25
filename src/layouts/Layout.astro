@@ -1,11 +1,14 @@
 ---
 import '@fontsource-variable/manrope';
-import '../styles/global.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/sections.css';
 import Icon from '../components/Icon.astro';
 import ScreenshotDialog from '../components/ScreenshotDialog.astro';
-import { sitePath } from '../data/products';
-interface Props { title?: string; description?: string; }
-const { title = 'PokeJuz · Definitive Randomizer y Pokémon Tracker Progressive', description = 'Edita y randomiza tus juegos con Definitive Randomizer. Consulta tu equipo en vivo con Pokémon Tracker Progressive. Descargas oficiales gratuitas para Windows.' } = Astro.props;
+import { sitePath, kofi } from '../data/products';
+interface Props { title?: string; description?: string; current?: string; }
+const { title = 'PokeJuz · Definitive Randomizer y Pokémon Tracker Progressive', description = 'Randomizer de Pokémon para 3DS, DS y Switch, y tracker de Nuzlocke que lee el emulador. Descargas oficiales gratuitas para Windows.', current = '' } = Astro.props;
+const links = [['Randomizer', 'definitive-randomizer/'], ['Tracker', 'pokemon-tracker-progressive/'], ['Minijuegos', '#minijuegos'], ['Novedades', 'novedades/']];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
 const analyticsEnabled = Boolean(analyticsToken && /^[a-f\d]{32}$/i.test(analyticsToken));
@@ -31,22 +34,31 @@ const analyticsEnabled = Boolean(analyticsToken && /^[a-f\d]{32}$/i.test(analyti
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="site-header wrap">
+    <header class="site-header">
       <a class="wordmark" href={sitePath()} aria-label="PokeJuz, inicio">Poke<span>Juz</span></a>
       <nav aria-label="Navegación principal">
-        <a href={sitePath('#herramientas')}>Herramientas</a>
-        <a href={sitePath('#minijuegos')}>Minijuegos</a>
-        <a href={sitePath('#descargas')}>Descargas</a>
-        <a class="support-link" href={sitePath('#apoyar')}><Icon name="coffee" />Apoyar</a>
+        {links.map(([label, href]) => <a href={sitePath(href)} aria-current={!current || !current.startsWith(href) ? undefined : href === current ? 'page' : 'true'}>{label}</a>)}
       </nav>
+      <a class="support-link" href={kofi}><Icon name="coffee" />Apoyar</a>
     </header>
     <main id="contenido" tabindex="-1"><slot /></main>
     <footer class="site-footer wrap">
-      <a class="wordmark footer-wordmark" href={sitePath()}>Poke<span>Juz</span></a>
-      <a href="https://github.com/joanjuz">Herramientas de joanjuz <Icon name="external" /></a>
-      <a href={sitePath('privacidad/')}>Privacidad</a>
-      <a href="#contenido">Volver arriba ↑</a>
+      <p>Proyectos comunitarios de joanjuz. No incluyen ROM ni archivos de juegos. Pokémon pertenece a sus titulares.</p>
+      <nav aria-label="Pie de página"><a href="https://github.com/joanjuz">GitHub</a><a href={kofi}>Ko-fi</a><a href={sitePath('novedades/')}>Novedades</a><a href={sitePath('privacidad/')}>Privacidad</a></nav>
     </footer>
     <ScreenshotDialog />
+    <script>
+      // Solo se ocultan los bloques que aún no se ven. Si el script falla, todo queda visible.
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('waiting');
+        observer.unobserve(entry.target);
+      }), { rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach(block => {
+        if (block.getBoundingClientRect().top < innerHeight) return;
+        block.classList.add('waiting');
+        observer.observe(block);
+      });
+    </script>
   </body>
 </html>

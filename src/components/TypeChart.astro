@@ -1,0 +1,34 @@
+---
+import { typeNames, multiplier } from '../data/type-chart';
+const label = (value: number) => value === 0.5 ? '×½' : `×${value}`;
+const start = 'Fuego';
+---
+<div class="type-tool" id="tabla-tipos" data-ui>
+  <form hidden>
+    <label class="field">Ataque de tipo<select name="tipo">{typeNames.map(type => <option selected={type === start}>{type}</option>)}</select></label>
+    <label class="switch"><input type="checkbox" name="inversa" role="switch" checked /><span class="switch-track" aria-hidden="true"></span>Combate inverso</label>
+  </form>
+  <p class="type-status" role="status">Fuego en un combate inverso</p>
+  <ul class="type-grid">{typeNames.map(type => { const value = multiplier(start, type, true); return <li data-type={type} data-value={value}><span>{type}</span><strong>{label(value)}</strong></li>; })}</ul>
+</div>
+<script>
+  import { multiplier, type TypeName } from '../data/type-chart';
+  const root = document.querySelector<HTMLElement>('#tabla-tipos');
+  if (root) {
+    const form = root.querySelector('form')!;
+    const type = form.elements.namedItem('tipo') as HTMLSelectElement;
+    const inverse = form.elements.namedItem('inversa') as HTMLInputElement;
+    const status = root.querySelector<HTMLElement>('.type-status')!;
+    const update = () => {
+      root.querySelectorAll<HTMLElement>('[data-type]').forEach(cell => {
+        const value = multiplier(type.value as TypeName, cell.dataset.type as TypeName, inverse.checked);
+        cell.dataset.value = String(value);
+        cell.querySelector('strong')!.textContent = value === 0.5 ? '×½' : `×${value}`;
+      });
+      status.textContent = `${type.value} en un combate ${inverse.checked ? 'inverso' : 'normal'}`;
+    };
+    form.hidden = false;
+    form.addEventListener('change', update);
+    update();
+  }
+</script>

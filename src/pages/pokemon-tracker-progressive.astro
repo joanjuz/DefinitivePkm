@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import DownloadLinks from '../components/DownloadLinks.astro';
+import ScreenshotImage from '../components/ScreenshotImage.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Tabs from '../components/Tabs.astro';
+import ObsAlerts from '../components/ObsAlerts.astro';
+import FilterScript from '../components/FilterScript.astro';
+import { products, sitePath } from '../data/products';
+import { trackerFeatures } from '../data/features';
+import { trackerBattle, trackerShots } from '../data/screenshots';
+import { games, untested, combatLabel } from '../data/games';
+const product = products.tracker;
+const supported = games.filter(game => game.tracker);
+const docs = 'https://github.com/joanjuz/NuzlockeTracker/blob/v1.9.0/';
+const limits = [
+  'Lee la memoria del emulador. No escribe en ella ni modifica la ROM o la partida.',
+  'En 3DS está validado sobre todo con Lime3DS. Azahar, Citra y otras revisiones no están garantizados.',
+  'No lee Sol, Luna, Let’s Go, Leyendas Pokémon: Arceus, Leyendas Pokémon: Z-A, Escarlata ni Púrpura.',
+  'La pestaña Combate no se ha probado contra entrenadores ni en combates dobles. En 3DS y Switch, la lectura del rival está en pruebas.',
+  'El modo Cloudflare de Soul Link admite dos personas y no funciona con juegos de DS ni Switch.',
+];
+---
+<Layout title="Pokémon Tracker Progressive para Nuzlocke y OBS | PokeJuz" description={product.description} current="pokemon-tracker-progressive/">
+  <div class="product-tracker">
+    <section class="product-hero wrap">
+      <div class="product-hero-copy">
+        <h1><span class="line"><span>Pokémon Tracker</span></span><span class="line"><span>Progressive</span></span></h1>
+        <p class="lead">{product.description}</p>
+        <div class="actions"><DownloadLinks product={product} /><a class="button quiet" href={sitePath('pokemon-tracker-progressive/tutorial/')}>Ver el tutorial</a></div>
+      </div>
+      <ScreenshotImage mat {...trackerBattle} eager sizes="(max-width: 900px) 92vw, 640px" />
+    </section>
+    <SectionNav label="Secciones de Pokémon Tracker Progressive" tutorial={sitePath('pokemon-tracker-progressive/tutorial/')} links={[['pantallas', 'Pantallas'], ['avisos', 'OBS'], ['juegos', 'Juegos'], ['copias', 'Copias'], ['instalacion', 'Instalación'], ['limites', 'Límites']]} />
+
+    <section class="section wrap" id="pantallas" aria-labelledby="screens-title">
+      <div class="section-head"><h2 id="screens-title">Recorre las pantallas de la aplicación</h2></div>
+      <Tabs label="Pantallas del Tracker" class="tabs-index" items={trackerFeatures.map(feature => ({ id: feature.id, tab: feature.tab }))}>
+        {trackerFeatures.map(feature => <div class="viewer-panel" id={feature.id}>
+          <ScreenshotImage mat {...trackerShots[feature.shot]} sizes="(max-width: 640px) 260vw, 70vw" />
+          <div class="two-col">
+            <div class="split-copy"><h3>{feature.title}</h3><a class="text-link" href={feature.doc}>Leer la guía <Icon name="external" /></a></div>
+            <div class="split-copy"><p>{feature.text}</p><ul class="points">{feature.points.map(point => <li>{point}</li>)}</ul></div>
+          </div>
+        </div>)}
+      </Tabs>
+    </section>
+
+    <section class="band" id="avisos" aria-labelledby="alerts-title">
+      <div class="wrap inverse">
+        <div class="stack"><h2 id="alerts-title">Avisos y combate en OBS</h2><p class="lead">La fuente «Avisos» anuncia capturas, muertes y cambios de etapa. Pulsa un botón para ver el formato de tarjeta.</p><ul class="points"><li>Cada aviso tiene su formato, animación, textos, imagen y sonido.</li><li>La fuente «Combate» enseña al rival, sus PS y los movimientos que ya ha usado. Fuera de combate queda transparente.</li></ul></div>
+        <ObsAlerts />
+        <div class="full shot-pair" data-reveal><ScreenshotImage mat {...trackerShots.avisos} sizes="(max-width: 640px) 160vw, 640px" /><ScreenshotImage mat {...trackerShots['obs-combate']} sizes="(max-width: 640px) 160vw, 640px" /></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="juegos" aria-labelledby="games-title" data-filter>
+      <div class="section-head"><h2 id="games-title">Juegos que lee y en qué emulador</h2><p class="lead">Un juego sin probar puede funcionar, pero nadie lo ha comprobado todavía con la partida abierta.</p></div>
+      <form class="filter-form" hidden>
+        <fieldset><legend>Emulador</legend><div class="chips">{['', 'Lime3DS', 'DeSmuME', 'Ryujinx'].map(value => <label class="chip"><input type="radio" name="emulador" value={value} checked={!value} /><span>{value || 'Todos'}</span></label>)}</div></fieldset>
+        <fieldset><legend>Pruebas</legend><div class="chips">{[['', 'Todos'], ['si', 'Probado con el juego abierto']].map(([value, text]) => <label class="chip"><input type="radio" name="probado" value={value} checked={!value} /><span>{text}</span></label>)}</div></fieldset>
+        <p class="filter-count" role="status"><span data-count></span> juegos</p>
+      </form>
+      <table>
+        <caption class="sr-only">Juegos compatibles con Pokémon Tracker Progressive 1.9.0</caption>
+        <thead><tr><th scope="col">Juego</th><th scope="col">Emulador</th><th scope="col">Probado</th><th scope="col">PS en combate</th><th scope="col">Pestaña Combate</th><th scope="col">Detalles</th></tr></thead>
+        <tbody>{supported.map(game => <tr data-reveal data-item data-emulador={game.tracker!.emulator} data-probado={game.tracker!.tested ? 'si' : 'no'}>
+          <th scope="row">{game.name}{game.tracker!.version && ` ${game.tracker!.version}`}{game.hack && ' (ROM hack)'}</th>
+          <td data-label="Emulador" class="nowrap">{game.tracker!.emulator}</td>
+          <td data-label="Probado" class="nowrap">{game.tracker!.tested ? 'Sí' : 'Todavía no'}</td>
+          <td data-label="PS en combate">{game.tracker!.battleHp ? 'Sí' : 'No'}</td>
+          <td data-label="Pestaña Combate">{combatLabel[game.tracker!.combat]}</td>
+          <td>{game.tracker!.note.replace(untested, '').trim() || 'La aplicación avisa al conectar.'}</td>
+        </tr>)}</tbody>
+      </table>
+      <p data-empty hidden>No hay juegos con esos filtros.</p>
+    </section>
+
+    <section class="section wrap split-panel" id="copias" aria-labelledby="backups-title">
+      <ScreenshotImage reveal mat {...trackerShots.resumen} />
+      <div class="stack" data-reveal><h2 id="backups-title">Copias automáticas y datos de tu ROM</h2>
+      <ul class="points">
+        <li>Crea una copia de tus partidas al abrir la aplicación y cada 30 minutos mientras está en uso. Las copias que haces a mano nunca se borran.</li>
+        <li>Desde la 1.8.0, pulsa «Actualizar» en el aviso de versión nueva: guarda una copia y reinicia. Si vienes de una anterior, descarga la 1.9.0 a mano.</li>
+        <li>Importa los datos que exporta Definitive Randomizer desde Ultra Sol o Ultra Luna, y lee los de tu .nds en DS.</li>
+      </ul></div>
+    </section>
+
+    <div id="instalacion">
+      <section class="section wrap two-col" aria-labelledby="requirements-title"><h2 id="requirements-title">Qué necesitas</h2><ul class="points">{product.requirements.map(item => <li>{item}</li>)}</ul></section>
+      <section class="section wrap two-col" aria-labelledby="start-title"><h2 id="start-title">Conecta tu primera partida</h2><div class="stack"><ol class="steps">{product.steps.map(step => <li>{step}</li>)}</ol><a class="text-link" href={sitePath('pokemon-tracker-progressive/tutorial/')}>Seguir el tutorial completo <Icon name="arrow" /></a></div></section>
+    </div>
+
+    <section class="section wrap two-col page-end" id="limites" aria-labelledby="limits-title">
+      <div class="stack"><h2 id="limits-title">Límites conocidos</h2><a class="text-link" href={`${docs}README.md`}>Instrucciones completas <Icon name="external" /></a><a class="text-link" href={product.release.repositoryUrl}>Código en GitHub <Icon name="external" /></a><a class="text-link" href={sitePath('novedades/?producto=tracker')}>Historial de versiones <Icon name="arrow" /></a></div>
+      <ul class="points">{limits.map(item => <li>{item}</li>)}</ul>
+    </section>
+  </div>
+  <FilterScript />
+</Layout>

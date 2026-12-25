@@ -1,0 +1,893 @@
+{
+ "appVersion": "1.1.0-preview.10",
+ "catalogVersion": "2026.12-of12",
+ "profiles": [
+  {
+   "key": "OF-01",
+   "name": "Vanilla Plus",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Catch Zones",
+      "Shiny Boost",
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": [
+      "Catch Zones",
+      "Shiny Boost",
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable",
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": [
+      "Shiny Boost",
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Shiny Boost",
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable"
+     ],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-02",
+   "name": "Classic Randomizer",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Calidad de vida",
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [],
+     "addons": [
+      "Calidad de vida",
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Calidad de vida",
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Aventuras Dinamax",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-03",
+   "name": "Definitive Progressive",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Límites de nivel del jugador",
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [],
+     "addons": [
+      "MT, tutores y tiendas aleatorias",
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Límites de nivel del jugador",
+      "MT, tutores y tiendas aleatorias",
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable"
+     ],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Incursiones",
+      "Aventuras Dinamax",
+      "Límites de nivel del jugador",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-04",
+   "name": "Progressive Nuzlocke",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [
+      "Límites de nivel del jugador"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable"
+     ],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Incursiones",
+      "Aventuras Dinamax",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Experiencia al 150 %",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Experiencia al 150 %",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Experiencia al 150 %",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Experiencia al 150 %",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Experiencia al 150 %",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Experiencia al 150 %",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-05",
+   "name": "Hardcore Nuzlocke",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [
+      "Límites de nivel del jugador"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable"
+     ],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Incursiones",
+      "Aventuras Dinamax",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [
+      "Límites de nivel del jugador",
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-06",
+   "name": "Competitive Challenge",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Incursiones",
+      "Aventuras Dinamax",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-07",
+   "name": "Chaos Randomizer",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-08",
+   "name": "Metronome Challenge",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "USUM": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "SWSH": {
+     "missing": [],
+     "addons": [
+      "Entrenadores sin Dinamax",
+      "Sin afecto en combate"
+     ]
+    },
+    "D": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [],
+     "addons": [
+      "Combates inversos",
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    },
+    "W2": {
+     "missing": [],
+     "addons": [
+      "Combates inversos"
+     ]
+    }
+   }
+  },
+  {
+   "key": "OF-09",
+   "name": "Inverse Vanilla",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": []
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": []
+    },
+    "SM": {
+     "missing": [
+      "Objetos persistentes",
+      "Caramelo Raro reutilizable",
+      "Intercambios que aceptan cualquier Pokémon"
+     ],
+     "addons": []
+    },
+    "USUM": {
+     "missing": [],
+     "addons": []
+    },
+    "D": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": [
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": []
+    },
+    "W": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": []
+    },
+    "W2": {
+     "missing": [
+      "Intercambios que aceptan cualquier Pokémon",
+      "Objetos persistentes"
+     ],
+     "addons": []
+    }
+   }
+  },
+  {
+   "key": "OF-10",
+   "name": "Inverse Chaos",
+   "families": {
+    "XY": {
+     "missing": [],
+     "addons": []
+    },
+    "ORAS": {
+     "missing": [],
+     "addons": []
+    },
+    "SM": {
+     "missing": [],
+     "addons": []
+    },
+    "USUM": {
+     "missing": [],
+     "addons": []
+    },
+    "D": {
+     "missing": [],
+     "addons": [
+      "Partida rápida"
+     ]
+    },
+    "PT": {
+     "missing": [],
+     "addons": [
+      "Partida rápida"
+     ]
+    },
+    "HG": {
+     "missing": [],
+     "addons": [
+      "Partida rápida"
+     ]
+    },
+    "B": {
+     "missing": [],
+     "addons": []
+    },
+    "W": {
+     "missing": [],
+     "addons": []
+    },
+    "W2": {
+     "missing": [],
+     "addons": []
+    }
+   }
+  }
+ ]
+}

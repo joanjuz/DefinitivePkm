@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "sync:releases": "node scripts/sync-releases.mjs",
-    "test": "node --test scripts/sync-releases.test.mjs",
+    "test": "node --test scripts/sync-releases.test.mjs scripts/data.test.mjs",
     "verify:launch": "node scripts/sync-releases.mjs --require-launch",
     "check": "astro check",
     "build": "npm run sync:releases && astro build",

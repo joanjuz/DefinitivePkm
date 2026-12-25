@@ -1,0 +1,36 @@
+---
+---
+<div class="alerts-tool" id="avisos-demo" data-ui>
+  <div class="obs-scene">
+    <p class="obs-scene-label">Simulación de la fuente «Avisos»</p>
+    <div class="obs-alert" data-kind="capture" role="status"><strong>¡Nueva captura!</strong><span>Ejemplo · Pikachu</span><small>Ruta 1</small></div>
+  </div>
+  <div class="alerts-controls" hidden>
+    <button type="button" data-alert="capture">Captura</button>
+    <button type="button" data-alert="death">Muerte</button>
+    <button type="button" data-alert="stage">Cambio de etapa</button>
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('#avisos-demo');
+  if (root) {
+    const alert = root.querySelector<HTMLElement>('.obs-alert')!;
+    const copy = {
+      capture: ['¡Nueva captura!', 'Ejemplo · Pikachu', 'Ruta 1'],
+      death: ['Ha caído', 'Ejemplo · Pikachu', 'Nv. 24 · Ruta 1'],
+      stage: ['Nueva etapa', 'Primer gimnasio', 'Límite de nivel 20'],
+    };
+    let timer = 0;
+    const show = (kind: keyof typeof copy) => {
+      clearTimeout(timer);
+      alert.dataset.kind = kind;
+      [...alert.children].forEach((node, i) => { node.textContent = copy[kind][i]; });
+      alert.classList.remove('gone', 'enter');
+      void alert.offsetWidth;
+      alert.classList.add('enter');
+      timer = window.setTimeout(() => alert.classList.add('gone'), 6000);
+    };
+    root.querySelector<HTMLElement>('.alerts-controls')!.hidden = false;
+    root.querySelectorAll<HTMLButtonElement>('[data-alert]').forEach(button => button.addEventListener('click', () => show(button.dataset.alert as keyof typeof copy)));
+  }
+</script>
